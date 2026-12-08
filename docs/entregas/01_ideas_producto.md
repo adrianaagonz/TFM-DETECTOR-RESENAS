@@ -3,8 +3,6 @@
 **Autora:** Adriana González Atencia
 **Máster en Data Science & IA**
 
-> Este fichero recoge en formato repositorio el contenido de la entrega 1, que en su momento se presentó como PDF. El texto de las tres ideas se mantiene como se entregó. Al final se añade una nota posterior con el feedback recibido y la decisión que se toma para la entrega 2.
-
 ## Introducción y contexto estratégico
 
 Las tres propuestas comparten un hilo conductor: la intersección entre el marketing estratégico, el análisis de datos y la inteligencia artificial, con un fuerte anclaje en el neuromarketing (la psicología del consumidor aplicada a decisiones comerciales reales). El proyecto aborda tres momentos consecutivos del embudo y del comportamiento de compra:
@@ -112,12 +110,3 @@ Cada propuesta cuenta con una base teórica sólida y con datasets públicos ver
 | Identificación del público | Se segmenta a pymes, equipos de marketing y consumidores finales. |
 | Adecuación técnica | Todas son viables en un máster de Data Science e IA con datasets públicos. |
 
----
-
-## Nota posterior (tras el feedback de la entrega 1)
-
-Feedback del tutor y cómo se incorpora:
-
-- **Idea 1:** a partir del texto solo se pueden medir o clasificar *señales lingüísticas* (léxico emocional, marcadores de persuasión), no el efecto psicológico real en el lector. Si se retomara, se hablaría de "perfil lingüístico emocional" y no de "impacto emocional real", y cualquier relación con el efecto en personas tendría que validarse con datos de respuesta (por ejemplo, clics o encuestas).
-- **Idea 2:** Online Retail II registra pedidos y cancelaciones (facturas con prefijo `C`), pero no qué campaña o táctica originó cada compra. Sin esa unión pedido–táctica la pregunta no se puede responder con esos datos, por lo que la idea queda aparcada.
-- **Idea 3:** es la más limpia porque problema, datos y variable a predecir están alineados (el corpus de Ott trae la etiqueta engañosa/veraz). **Es la idea elegida para continuar** a partir de la entrega 2, aplicando la misma prudencia: el modelo detecta patrones lingüísticos asociados a reseñas engañosas, no la intención del autor.
