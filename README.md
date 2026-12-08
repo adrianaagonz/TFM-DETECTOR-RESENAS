@@ -1,7 +1,7 @@
 # Detector de Reseñas Manipuladas
 
-**Proyecto final · Máster en Data Science & IA**
-Adriana González Atencia · Tutor: Julio Valero
+**Máster en Data Science & IA**
+Adriana González Atencia 
 
 Modelo de NLP que mide cuánto se parece una reseña online a las reseñas etiquetadas como engañosas en corpus académicos, y explica qué señales lingüísticas pesan más en esa semejanza.
 
