@@ -1,7 +1,5 @@
 # Detector de Reseñas Manipuladas
 
-**Máster en Data Science & IA** · Adriana González Atencia 
-
 Modelo de NLP que mide cuánto se parece una reseña online a las reseñas etiquetadas como engañosas en corpus académicos, y explica qué señales lingüísticas pesan más en esa semejanza.
 
 ---
@@ -32,6 +30,12 @@ Los datasets completos no se suben al repositorio. Las instrucciones de descarga
 
 Con validación cruzada por hotel (siempre con hoteles que el modelo no ha visto), TF-IDF con regresión logística acierta el **88,3 %** de las reseñas (F1 = 0,883, ROC-AUC = 0,952), frente al 63,4 % del baseline de señales lingüísticas. En la banda alta de puntuación, el 95 % de las reseñas son engañosas según el corpus. Detalle en la [entrega 3](docs/entregas/03_machine_learning.md).
 
+## Prototipo del frontal (entrega 4)
+
+![Pantalla principal](docs/mockup/capturas/pantalla_principal.png)
+
+La usuaria carga las reseñas de su establecimiento y el producto las ordena por semejanza con las reseñas engañosas del corpus, con la explicación por palabras de cada puntuación. El prototipo ([`docs/mockup/index.html`](docs/mockup/index.html)) funciona en el navegador, sin instalar nada, con el modelo de la entrega 3. Detalle en la [entrega 4](docs/entregas/04_diseno_frontal_ux.md).
+
 ## Flujo de datos (Bronze → Silver → Gold)
 
 | Capa | Qué hace | Salida |
@@ -49,6 +53,7 @@ El detalle de cada transformación y el diccionario de columnas está en la [ent
 | 1 · [Ideas de producto](docs/entregas/01_ideas_producto.md) | Tres ideas iniciales y elección de la idea 3 | ✅ |
 | 2 · [Datos y preparación](docs/entregas/02_datos_y_preparacion.md) | Fuentes, privacidad y flujo Bronze → Silver → Gold | ✅ |
 | 3 · [Machine Learning](docs/entregas/03_machine_learning.md) | Baseline de señales frente a modelos de texto, validación por hotel, análisis de errores y salida para el producto | ✅ |
+| 4 · [Diseño del frontal y UX](docs/entregas/04_diseno_frontal_ux.md) | Cola de revisión, explicación por palabras, gestión de resultados inciertos y prototipo navegable con el modelo real | ✅ |
 
 ## Estructura del repositorio
 
@@ -58,6 +63,8 @@ src/pipeline.py         Script reproducible Bronze → Silver → Gold (entrega 
 src/train_models.py     Experimentos de Machine Learning (entrega 3)
 src/predict.py          Puntúa una reseña y devuelve la salida para el frontal
 src/features.py         Funciones de texto compartidas por entrenamiento y predicción
+src/export_web.py       Exporta el modelo y la ficha de ejemplo para el prototipo (entrega 4)
+docs/mockup/            Prototipo navegable del frontal y capturas (entrega 4)
 results/                Métricas, comparación con el baseline, errores y figuras (entrega 3)
 data/README.md          Descarga de fuentes y citas
 data/sample/            Muestra de 200 filas de Gold, sin datos personales
@@ -76,6 +83,8 @@ python src/pipeline.py --sample
 python src/train_models.py
 # 4. Puntúa una reseña nueva
 python src/predict.py "texto de la reseña" --negocio "Nombre del hotel"
+# 5. Prepara el prototipo del frontal y ábrelo en el navegador
+python src/export_web.py      # luego abre docs/mockup/index.html
 ```
 
 ## Limitaciones

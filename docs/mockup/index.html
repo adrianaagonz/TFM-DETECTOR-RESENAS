@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detector de Reseñas Manipuladas · prototipo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">R</div>
+    <div>
+      <div class="brand-name">Detector de Reseñas Manipuladas</div>
+      <div class="brand-sub">Ordena las reseñas por semejanza con reseñas engañosas para decidir cuáles revisar primero</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="scope" title="Fuera de este ámbito el modelo no está validado">Validado para: reseñas de hoteles · en inglés</span>
+    <button class="link" id="btn-ayuda">Cómo se lee la puntuación</button>
+  </div>
+</header>
+
+<main class="grid">
+  <!-- 1. Entrada -->
+  <section class="card input" aria-labelledby="t-entrada">
+    <h2 id="t-entrada"><span class="step">1</span>Elige qué analizar</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="demo" class="tab active">Ejemplo</button>
+      <button role="tab" data-tab="csv" class="tab">Subir CSV</button>
+      <button role="tab" data-tab="pegar" class="tab">Pegar reseña</button>
+    </div>
+    <div class="tabpane" data-pane="demo">
+      <p class="muted">73 reseñas reales del corpus de Ott de un hotel de Chicago, con el nombre cambiado por uno ficticio. Se puntúan con un modelo que no vio ese hotel al entrenar.</p>
+      <button class="btn primary" id="btn-demo">Cargar Hotel Lakeview Chicago</button>
+    </div>
+    <div class="tabpane" data-pane="csv" hidden>
+      <label class="lbl" for="negocio-csv">Nombre del negocio</label>
+      <input id="negocio-csv" type="text" placeholder="Ej.: Hotel Lakeview">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".csv,text/csv" hidden>
+        <strong>Arrastra aquí un CSV</strong> o haz clic para elegirlo
+        <span>Una fila por reseña, con una columna <code>texto</code> (o <code>text</code>). Hasta 5.000 filas.</span>
+      </label>
+      <div id="csv-msg"></div>
+    </div>
+    <div class="tabpane" data-pane="pegar" hidden>
+      <label class="lbl" for="negocio">Nombre del negocio</label>
+      <input id="negocio" type="text" placeholder="Ej.: Hotel Lakeview">
+      <label class="lbl" for="texto">Texto de la reseña (en inglés)</label>
+      <textarea id="texto" rows="6" placeholder="Pega aquí la reseña tal como aparece en la plataforma"></textarea>
+      <div class="row">
+        <button class="btn primary" id="btn-analizar">Analizar reseña</button>
+        <span class="muted small">El nombre del negocio se oculta antes de puntuar.</span>
+      </div>
+      <div id="pegar-msg"></div>
+    </div>
+  </section>
+
+  <!-- 2. Resumen -->
+  <section class="card resumen" aria-labelledby="t-resumen">
+    <h2 id="t-resumen"><span class="step">2</span><span>Resumen de <span id="negocio-actual">Hotel Lakeview Chicago</span></span></h2>
+    <div class="resumen-top">
+      <div class="big"><span id="n-total">0</span><small>reseñas analizadas</small></div>
+      <div class="dist" aria-label="Distribución por banda">
+        <div class="dist-bar" id="dist-bar"></div>
+        <div class="dist-legend" id="dist-legend"></div>
+      </div>
+      <div class="progreso"><span id="n-revisadas">0</span> de <span id="n-alta">0</span><small>de banda alta revisadas</small></div>
+    </div>
+    <div class="bandas">
+      <button class="banda-tile alta" data-filtro="alta">
+        <div class="bt-head"><span class="chip alta">Alta</span><b id="c-alta">0</b></div>
+        <p><strong>Revisar primero.</strong> En la validación, el 95 % de las reseñas de esta banda estaban etiquetadas como engañosas.</p>
+      </button>
+      <button class="banda-tile media" data-filtro="media">
+        <div class="bt-head"><span class="chip media">Media</span><b id="c-media">0</b></div>
+        <p><strong>Resultado incierto.</strong> Solo el 55 % lo estaban: decide quien revisa, con el texto delante.</p>
+      </button>
+      <button class="banda-tile baja" data-filtro="baja">
+        <div class="bt-head"><span class="chip baja">Baja</span><b id="c-baja">0</b></div>
+        <p><strong>Prioridad baja.</strong> El 8,5 % lo estaban. No garantiza que la reseña sea auténtica.</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. Cola de revisión -->
+  <section class="card cola" aria-labelledby="t-cola">
+    <div class="cola-head">
+      <h2 id="t-cola"><span class="step">3</span>Cola de revisión</h2>
+      <div class="filtros">
+        <div class="seg" role="group" aria-label="Banda">
+          <button data-banda="todas" class="on">Todas</button><button data-banda="alta">Alta</button><button data-banda="media">Media</button><button data-banda="baja">Baja</button>
+        </div>
+        <label class="check"><input type="checkbox" id="solo-pend"> Solo pendientes</label>
+        <input type="search" id="buscar" placeholder="Buscar en el texto">
+      </div>
+    </div>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th class="c-score">Semejanza</th><th>Reseña</th><th class="c-n">Palabras</th><th class="c-est">Estado</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table></div>
+    <div class="cola-foot">
+      <span class="muted small" id="cola-info"></span>
+      <button class="btn" id="btn-export">Exportar cola (CSV)</button>
+    </div>
+  </section>
+
+  <!-- 4. Detalle -->
+  <section class="card detalle" aria-labelledby="t-detalle" id="detalle">
+    <h2 id="t-detalle"><span class="step">4</span>Detalle y decisión</h2>
+    <div id="detalle-body"><p class="muted">Selecciona una reseña de la cola.</p></div>
+  </section>
+</main>
+
+<dialog id="ayuda">
+  <h3>Cómo se lee la puntuación</h3>
+  <p>La puntuación (0–100) indica cuánto se parece el texto a las reseñas etiquetadas como engañosas en un corpus académico de reseñas de hoteles (Ott et al.). No mide la intención del autor ni demuestra fraude.</p>
+  <table class="mini">
+    <tr><th>Banda</th><th>Puntuación</th><th>% engañosas en la validación</th><th>Qué hacer</th></tr>
+    <tr><td><span class="chip alta">Alta</span></td><td>70–100</td><td>95 %</td><td>Revisar primero</td></tr>
+    <tr><td><span class="chip media">Media</span></td><td>40–69</td><td>55 %</td><td>Revisar si hay tiempo; resultado incierto</td></tr>
+    <tr><td><span class="chip baja">Baja</span></td><td>0–39</td><td>8,5 %</td><td>Prioridad baja</td></tr>
+  </table>
+  <p>Las palabras resaltadas son las señales lingüísticas que más suben (<mark class="up">naranja</mark>) o bajan (<mark class="down">azul</mark>) la puntuación. La decisión final es siempre de una persona.</p>
+  <form method="dialog"><button class="btn primary">Entendido</button></form>
+</dialog>
+
+<script src="modelo_web.js"></script>
+<script src="demo_resenas.js"></script>
+<script src="modelo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
