@@ -34,7 +34,7 @@ Con validación cruzada por hotel (siempre con hoteles que el modelo no ha visto
 
 ![Pantalla principal](docs/mockup/capturas/pantalla_principal.png)
 
-La usuaria carga las reseñas de su establecimiento y el producto las ordena por semejanza con las reseñas engañosas del corpus, con la explicación por palabras de cada puntuación. El prototipo ([`docs/mockup/index.html`](docs/mockup/index.html)) funciona en el navegador, sin instalar nada, con el modelo de la entrega 3. Detalle en la [entrega 4](docs/entregas/04_diseno_frontal_ux.md).
+La usuaria carga las reseñas de su establecimiento y el producto las ordena por semejanza con las reseñas engañosas del corpus, con la explicación por palabras de cada puntuación. **[Abrir el prototipo](https://adrianaagonz.github.io/TFM-DETECTOR-RESENAS/mockup/)** (funciona en el navegador, sin instalar nada, con el modelo de la entrega 3; código en [`docs/mockup/`](docs/mockup/)). Detalle en la [entrega 4](docs/entregas/04_diseno_frontal_ux.md).
 
 ## Flujo de datos (Bronze → Silver → Gold)
 

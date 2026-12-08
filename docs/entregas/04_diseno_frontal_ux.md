@@ -9,7 +9,7 @@
 
 | Elemento | Dónde está |
 |---|---|
-| Prototipo navegable (mockup) | [`docs/mockup/index.html`](../mockup/index.html): se abre con doble clic, sin instalar nada ni conexión a internet |
+| Prototipo navegable (mockup) | **[Abrir el prototipo en el navegador](https://adrianaagonz.github.io/TFM-DETECTOR-RESENAS/mockup/)**. Código en [`docs/mockup/`](../mockup/index.html); también se abre con doble clic en `index.html`, sin conexión |
 | Capturas del mockup | [`docs/mockup/capturas/`](../mockup/capturas/) |
 | Conexión con el modelo | [`src/export_web.py`](../../src/export_web.py) exporta el modelo de la entrega 3 y la ficha de ejemplo; [`docs/mockup/modelo.js`](../mockup/modelo.js) puntúa igual que [`src/predict.py`](../../src/predict.py) |
 | Entregas anteriores | [Datos (entrega 2)](02_datos_y_preparacion.md) · [Machine Learning (entrega 3)](03_machine_learning.md) |
@@ -110,7 +110,7 @@ Para reseñas de 102 palabras o menos (el tercio más corto del corpus), un avis
 
 ![Mensajes de error: otro idioma, texto demasiado corto y CSV sin columna de texto](../mockup/capturas/estados_de_error.png)
 
-**Cómo abrir el prototipo:** descargar el repositorio (botón verde *Code* → *Download ZIP*), descomprimirlo y abrir `docs/mockup/index.html` con doble clic. Funciona sin conexión. Para ver de nuevo los estados de las capturas basta con añadir al final de la dirección `#escena=incierta`, `#escena=corta`, `#escena=revisando`, `#escena=idioma`, `#escena=muycorta` o `#escena=csv`.
+**Cómo abrir el prototipo:** en https://adrianaagonz.github.io/TFM-DETECTOR-RESENAS/mockup/, o descargar el repositorio (botón verde *Code* → *Download ZIP*), descomprimirlo y abrir `docs/mockup/index.html` con doble clic. Funciona sin conexión. Para ver de nuevo los estados de las capturas basta con añadir al final de la dirección `#escena=incierta`, `#escena=corta`, `#escena=revisando`, `#escena=idioma`, `#escena=muycorta` o `#escena=csv`.
 
 ---
 
@@ -174,7 +174,7 @@ Como el mockup ya funciona con el modelo real, el MVP final parte de él en luga
 | Resumen por bandas, cola ordenada, filtros y búsqueda | Sí | Funciona en el prototipo |
 | Avisos de resultado incierto y de reseña corta | Sí | Funciona en el prototipo |
 | Decisiones y exportación a CSV | Sí | Funciona en el prototipo |
-| Publicación en una dirección web (GitHub Pages) para abrirla sin descargar nada | Sí | Pendiente: activar Pages en el repositorio |
+| Publicación en una dirección web (GitHub Pages) para abrirla sin descargar nada | Sí | Publicado en https://adrianaagonz.github.io/TFM-DETECTOR-RESENAS/mockup/ |
 | Guardar las decisiones entre sesiones y compartirlas en un equipo | No, mejora futura | Necesita un servidor y una base de datos con usuarios |
 | Elegir la columna del CSV desde un desplegable, en lugar de renombrarla | No, mejora futura | — |
 | Detector de idioma más robusto y aviso automático de reseñas de otros sectores | No, mejora futura | Hoy es una comprobación simple de palabras frecuentes en inglés |
