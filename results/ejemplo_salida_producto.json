@@ -1,0 +1,76 @@
+[
+  {
+    "review_id": "9649a58dc9361d2f",
+    "puntuacion_semejanza": 10,
+    "banda": "baja",
+    "senales_principales": {
+      "suben_la_puntuacion": [
+        {
+          "termino": "hotelname hotelname",
+          "contribucion": 0.173
+        },
+        {
+          "termino": "hotelname",
+          "contribucion": 0.161
+        },
+        {
+          "termino": "chicago",
+          "contribucion": 0.103
+        }
+      ],
+      "bajan_la_puntuacion": [
+        {
+          "termino": "tiny",
+          "contribucion": -0.127
+        },
+        {
+          "termino": "bathroom",
+          "contribucion": -0.118
+        },
+        {
+          "termino": "called",
+          "contribucion": -0.108
+        }
+      ]
+    },
+    "modelo": "TF-IDF + regresión logística (entrega 3)",
+    "aviso": "Semejanza con reseñas etiquetadas como engañosas en un corpus académico de hoteles. No demuestra fraude: sirve para priorizar una revisión humana."
+  },
+  {
+    "review_id": "abfb23052da5a3b0",
+    "puntuacion_semejanza": 98,
+    "banda": "alta",
+    "senales_principales": {
+      "suben_la_puntuacion": [
+        {
+          "termino": "hotelname chicago",
+          "contribucion": 0.345
+        },
+        {
+          "termino": "my",
+          "contribucion": 0.336
+        },
+        {
+          "termino": "chicago",
+          "contribucion": 0.302
+        }
+      ],
+      "bajan_la_puntuacion": [
+        {
+          "termino": "star",
+          "contribucion": -0.099
+        },
+        {
+          "termino": "restaurants",
+          "contribucion": -0.076
+        },
+        {
+          "termino": "on the",
+          "contribucion": -0.072
+        }
+      ]
+    },
+    "modelo": "TF-IDF + regresión logística (entrega 3)",
+    "aviso": "Semejanza con reseñas etiquetadas como engañosas en un corpus académico de hoteles. No demuestra fraude: sirve para priorizar una revisión humana."
+  }
+]

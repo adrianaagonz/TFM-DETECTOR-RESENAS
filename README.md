@@ -1,7 +1,7 @@
 # Detector de Reseñas Manipuladas
 
-**Máster en Data Science & IA**
-Adriana González Atencia 
+**Proyecto final · Máster en Data Science & IA**
+Adriana González Atencia · Tutor: Julio Valero
 
 Modelo de NLP que mide cuánto se parece una reseña online a las reseñas etiquetadas como engañosas en corpus académicos, y explica qué señales lingüísticas pesan más en esa semejanza.
 
@@ -29,6 +29,10 @@ Las reseñas falsas, tanto las escritas por personas pagadas como las generadas 
 
 Los datasets completos no se suben al repositorio. Las instrucciones de descarga están en [`data/README.md`](data/README.md).
 
+## Resultado del modelo (entrega 3)
+
+Con validación cruzada por hotel (siempre con hoteles que el modelo no ha visto), TF-IDF con regresión logística acierta el **88,3 %** de las reseñas (F1 = 0,883, ROC-AUC = 0,952), frente al 63,4 % del baseline de señales lingüísticas. En la banda alta de puntuación, el 95 % de las reseñas son engañosas según el corpus. Detalle en la [entrega 3](docs/entregas/03_machine_learning.md).
+
 ## Flujo de datos (Bronze → Silver → Gold)
 
 | Capa | Qué hace | Salida |
@@ -45,13 +49,17 @@ El detalle de cada transformación y el diccionario de columnas está en la [ent
 |---|---|---|
 | 1 · [Ideas de producto](docs/entregas/01_ideas_producto.md) | Tres ideas iniciales y elección de la idea 3 | ✅ |
 | 2 · [Datos y preparación](docs/entregas/02_datos_y_preparacion.md) | Fuentes, privacidad y flujo Bronze → Silver → Gold | ✅ |
-| 3 · Modelado | Modelo base interpretable (TF-IDF + regresión logística) frente a embeddings o transformer | Próximamente |
+| 3 · [Machine Learning](docs/entregas/03_machine_learning.md) | Baseline de señales frente a modelos de texto, validación por hotel, análisis de errores y salida para el producto | ✅ |
 
 ## Estructura del repositorio
 
 ```
 docs/entregas/          Documentos de cada entrega
-src/pipeline.py         Script reproducible Bronze → Silver → Gold
+src/pipeline.py         Script reproducible Bronze → Silver → Gold (entrega 2)
+src/train_models.py     Experimentos de Machine Learning (entrega 3)
+src/predict.py          Puntúa una reseña y devuelve la salida para el frontal
+src/features.py         Funciones de texto compartidas por entrenamiento y predicción
+results/                Métricas, comparación con el baseline, errores y figuras (entrega 3)
 data/README.md          Descarga de fuentes y citas
 data/sample/            Muestra de 200 filas de Gold, sin datos personales
 requirements.txt        Dependencias
@@ -65,6 +73,10 @@ pip install -r requirements.txt
 # 1. Descarga las fuentes en data/raw/ (ver data/README.md)
 # 2. Ejecuta el flujo completo y genera una muestra
 python src/pipeline.py --sample
+# 3. Entrena y evalúa los modelos (unos 3 minutos)
+python src/train_models.py
+# 4. Puntúa una reseña nueva
+python src/predict.py "texto de la reseña" --negocio "Nombre del hotel"
 ```
 
 ## Limitaciones

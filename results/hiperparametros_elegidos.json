@@ -1,0 +1,111 @@
+{
+  "mayoritaria": [
+    {},
+    {},
+    {},
+    {},
+    {}
+  ],
+  "senales_lr": [
+    {
+      "clf__C": 1
+    },
+    {
+      "clf__C": 3
+    },
+    {
+      "clf__C": 1
+    },
+    {
+      "clf__C": 10
+    },
+    {
+      "clf__C": 1
+    }
+  ],
+  "tfidf_nb": [
+    {
+      "clf__alpha": 1.0
+    },
+    {
+      "clf__alpha": 1.0
+    },
+    {
+      "clf__alpha": 1.0
+    },
+    {
+      "clf__alpha": 1.0
+    },
+    {
+      "clf__alpha": 1.0
+    }
+  ],
+  "tfidf_lr": [
+    {
+      "clf__C": 30
+    },
+    {
+      "clf__C": 10
+    },
+    {
+      "clf__C": 30
+    },
+    {
+      "clf__C": 3
+    },
+    {
+      "clf__C": 30
+    }
+  ],
+  "tfidf_lr_sin_hotel": [
+    {
+      "clf__C": 100
+    },
+    {
+      "clf__C": 30
+    },
+    {
+      "clf__C": 30
+    },
+    {
+      "clf__C": 10
+    },
+    {
+      "clf__C": 100
+    }
+  ],
+  "tfidf_svm": [
+    {
+      "clf__C": 1
+    },
+    {
+      "clf__C": 0.3
+    },
+    {
+      "clf__C": 1
+    },
+    {
+      "clf__C": 0.3
+    },
+    {
+      "clf__C": 1
+    }
+  ],
+  "tfidf_senales_lr": [
+    {
+      "clf__C": 100
+    },
+    {
+      "clf__C": 100
+    },
+    {
+      "clf__C": 100
+    },
+    {
+      "clf__C": 100
+    },
+    {
+      "clf__C": 100
+    }
+  ]
+}

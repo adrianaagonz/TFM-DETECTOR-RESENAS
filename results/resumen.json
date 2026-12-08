@@ -1,0 +1,189 @@
+{
+  "datos": {
+    "filas": 1594,
+    "engañosas": 800,
+    "hoteles": 20
+  },
+  "validacion": "CV anidada por hotel: externa = group_fold (5 x 4 hoteles), interna = GroupKFold(4) por hotel",
+  "modelo_elegido": "tfidf_lr_sin_hotel",
+  "hiperparametros_finales": {
+    "clf__C": 10
+  },
+  "cv": {
+    "mayoritaria": {
+      "accuracy": 0.5019,
+      "precision": 0.5019,
+      "recall": 1.0,
+      "f1": 0.6683,
+      "f1_ic95": [
+        0.645,
+        0.69
+      ],
+      "f1_sd_folds": 0.0018,
+      "roc_auc": 0.5,
+      "roc_auc_ic95": [
+        0.5,
+        0.5
+      ],
+      "roc_auc_sd_folds": 0.0,
+      "brier": 0.4981,
+      "p_mcnemar_vs_baseline": 0.0,
+      "p_mcnemar_vs_elegido": 0.0,
+      "dif_auc_vs_baseline_ic95": [
+        -0.211,
+        -0.16
+      ]
+    },
+    "senales_lr": {
+      "accuracy": 0.6336,
+      "precision": 0.6333,
+      "recall": 0.6412,
+      "f1": 0.6373,
+      "f1_ic95": [
+        0.611,
+        0.663
+      ],
+      "f1_sd_folds": 0.0509,
+      "roc_auc": 0.6849,
+      "roc_auc_ic95": [
+        0.659,
+        0.71
+      ],
+      "roc_auc_sd_folds": 0.0337,
+      "brier": 0.2249,
+      "p_mcnemar_vs_baseline": 1.0,
+      "p_mcnemar_vs_elegido": 0.0,
+      "dif_auc_vs_baseline_ic95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tfidf_lr": {
+      "accuracy": 0.8833,
+      "precision": 0.8956,
+      "recall": 0.8688,
+      "f1": 0.882,
+      "f1_ic95": [
+        0.864,
+        0.899
+      ],
+      "f1_sd_folds": 0.0162,
+      "roc_auc": 0.9499,
+      "roc_auc_ic95": [
+        0.94,
+        0.959
+      ],
+      "roc_auc_sd_folds": 0.0052,
+      "brier": 0.0993,
+      "p_mcnemar_vs_baseline": 0.0,
+      "p_mcnemar_vs_elegido": 1.0,
+      "dif_auc_vs_baseline_ic95": [
+        0.239,
+        0.29
+      ]
+    },
+    "tfidf_lr_sin_hotel": {
+      "accuracy": 0.8833,
+      "precision": 0.8857,
+      "recall": 0.8812,
+      "f1": 0.8835,
+      "f1_ic95": [
+        0.867,
+        0.9
+      ],
+      "f1_sd_folds": 0.0086,
+      "roc_auc": 0.9523,
+      "roc_auc_ic95": [
+        0.943,
+        0.962
+      ],
+      "roc_auc_sd_folds": 0.0028,
+      "brier": 0.0881,
+      "p_mcnemar_vs_baseline": 0.0,
+      "p_mcnemar_vs_elegido": 1.0,
+      "dif_auc_vs_baseline_ic95": [
+        0.242,
+        0.293
+      ]
+    }
+  },
+  "matriz_confusion": {
+    "vn": 703,
+    "fp": 91,
+    "fn": 95,
+    "vp": 705
+  },
+  "particiones_fijas": {
+    "split_hotel:senales_lr": {
+      "accuracy": 0.6244725738396625,
+      "precision": 0.6448598130841121,
+      "recall": 0.575,
+      "f1": 0.6079295154185022,
+      "roc_auc": 0.7027065527065528,
+      "brier": 0.21965554869391019
+    },
+    "split_hotel:tfidf_lr": {
+      "accuracy": 0.9156118143459916,
+      "precision": 0.9629629629629629,
+      "recall": 0.8666666666666667,
+      "f1": 0.9122807017543859,
+      "roc_auc": 0.9682336182336182,
+      "brier": 0.07788076128711731
+    },
+    "split_hotel:tfidf_lr_sin_hotel": {
+      "accuracy": 0.9113924050632911,
+      "precision": 0.9380530973451328,
+      "recall": 0.8833333333333333,
+      "f1": 0.9098712446351931,
+      "roc_auc": 0.9625356125356125,
+      "brier": 0.08848534189458378
+    },
+    "split_random:senales_lr": {
+      "accuracy": 0.6458333333333334,
+      "precision": 0.6470588235294118,
+      "recall": 0.6416666666666667,
+      "f1": 0.6443514644351465,
+      "roc_auc": 0.6967361111111112,
+      "brier": 0.22194192175308972
+    },
+    "split_random:tfidf_lr": {
+      "accuracy": 0.9333333333333333,
+      "precision": 0.9333333333333333,
+      "recall": 0.9333333333333333,
+      "f1": 0.9333333333333333,
+      "roc_auc": 0.9752777777777778,
+      "brier": 0.07710955027806869
+    },
+    "split_random:tfidf_lr_sin_hotel": {
+      "accuracy": 0.9208333333333333,
+      "precision": 0.9243697478991597,
+      "recall": 0.9166666666666666,
+      "f1": 0.9205020920502092,
+      "roc_auc": 0.9746527777777778,
+      "brier": 0.06809089132553332
+    }
+  },
+  "bandas": [
+    [
+      0,
+      40,
+      "baja"
+    ],
+    [
+      40,
+      70,
+      "media"
+    ],
+    [
+      70,
+      101,
+      "alta"
+    ]
+  ],
+  "versiones": {
+    "python": "3.13.18",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  }
+}
