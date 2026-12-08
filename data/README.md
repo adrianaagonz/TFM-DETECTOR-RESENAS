@@ -4,8 +4,8 @@ Los datasets completos **no se suben** al repositorio. Para reproducir el flujo,
 
 | Fuente | Dónde | Qué dejar en `data/raw/` |
 |---|---|---|
-| Deceptive Opinion Spam Corpus v1.4 (Ott et al.) · **principal** | <https://myleott.com/op-spam.html> | `op_spam_v1.4.zip` tal cual se descarga (o la carpeta descomprimida `op_spam_v1.4/`) |
-| Alternativa CSV del mismo corpus | Kaggle: `rtatman/deceptive-opinion-spam-corpus` | `deceptive-opinion.csv` |
+| Deceptive Opinion Spam Corpus (Ott et al.) · **principal** | Kaggle: `rtatman/deceptive-opinion-spam-corpus` | `deceptive-opinion.csv` |
+| Descarga original del mismo corpus (opcional) | Se publicaba en <https://myleott.com/op-spam.html>; a 8 de diciembre de 2026 la página da error 404 | `op_spam_v1.4.zip` tal cual, si se consigue una copia |
 | Fake Reviews Dataset (Salminen et al., 2022) · ampliación | <https://osf.io/tyue9/> (o su espejo en Kaggle) | `fake_reviews_dataset.csv` |
 
 Con al menos una versión de Ott, ejecuta desde la raíz del repositorio:

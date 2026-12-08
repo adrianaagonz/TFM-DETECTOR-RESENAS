@@ -24,7 +24,7 @@ Las reseñas falsas, tanto las escritas por personas pagadas como las generadas 
 
 | Fuente | Rol | Contenido |
 |---|---|---|
-| [Deceptive Opinion Spam Corpus](https://myleott.com/op-spam.html) (Ott et al., 2011, 2013) | Principal (resultados de la entrega 2) | 1.600 reseñas de hoteles de Chicago: 800 veraces y 800 engañosas escritas por personas, equilibradas por polaridad. |
+| [Deceptive Opinion Spam Corpus](https://www.kaggle.com/datasets/rtatman/deceptive-opinion-spam-corpus) (Ott et al., 2011, 2013) | Principal (resultados de la entrega 2) | 1.600 reseñas de hoteles de Chicago: 800 veraces y 800 engañosas escritas por personas, equilibradas por polaridad. |
 | [Fake Reviews Dataset](https://osf.io/tyue9/) (Salminen et al., 2022) | Ampliación (sin resultados todavía) | ~40.000 reseñas de Amazon: la mitad originales y la mitad generadas por IA. |
 
 Los datasets completos no se suben al repositorio. Las instrucciones de descarga están en [`data/README.md`](data/README.md).

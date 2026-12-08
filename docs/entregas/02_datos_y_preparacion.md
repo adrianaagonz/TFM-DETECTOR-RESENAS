@@ -39,14 +39,14 @@ De las tres ideas de la entrega 1 continúo con la **idea 3**, porque es la úni
 
 | Fuente | Rol | Contenido | Acceso |
 |---|---|---|---|
-| **Deceptive Opinion Spam Corpus v1.4** (Ott et al., 2011; Ott, Cardie y Hancock, 2013) | Principal, con evidencia | 1.600 reseñas de 20 hoteles de Chicago: 800 veraces (TripAdvisor y otras webs) y 800 engañosas escritas por trabajadores de Amazon Mechanical Turk. 400 por cada combinación de polaridad y clase. | Descarga original en <https://myleott.com/op-spam.html> (`op_spam_v1.4.zip`, un `.txt` por reseña y 5 *folds*) o versión CSV en Kaggle (`rtatman/deceptive-opinion-spam-corpus`). |
+| **Deceptive Opinion Spam Corpus v1.4** (Ott et al., 2011; Ott, Cardie y Hancock, 2013) | Principal, con evidencia | 1.600 reseñas de 20 hoteles de Chicago: 800 veraces (TripAdvisor y otras webs) y 800 engañosas escritas por trabajadores de Amazon Mechanical Turk. 400 por cada combinación de polaridad y clase. | Versión CSV en Kaggle (`rtatman/deceptive-opinion-spam-corpus`), que es la que uso. La descarga original (`op_spam_v1.4.zip`, un `.txt` por reseña y 5 *folds*) se publicaba en <https://myleott.com/op-spam.html>, pero a 8 de diciembre de 2026 esa página devuelve un error 404. |
 | **Fake Reviews Dataset** (Salminen et al., 2022) | Ampliación, sin resultados en esta entrega | ~40.000 reseñas de Amazon en 10 categorías: la mitad originales (`OR`) y la mitad generadas por un modelo de lenguaje (`CG`). | OSF (<https://osf.io/tyue9/>) y espejo en Kaggle. Un único CSV. |
 
 - **Cobertura:** Ott cubre hostelería y textos engañosos escritos por personas. Salminen cubriría e-commerce y texto generado por máquina. Son dos fenómenos distintos y, si se incorpora Salminen, se evaluarán por separado (ver sección 4, Gold).
 - **Actualización y estabilidad:** las dos son corpus académicos estáticos y versionados. Eso garantiza reproducibilidad, pero no captura reseñas manipuladas actuales (por ejemplo, las generadas con modelos de lenguaje recientes).
 - **Alternativa si una fuente cae:**
-  - Ott tiene dos vías de descarga, su web y Kaggle, y el script acepta las dos. El hash de cada una queda registrado, así que se puede comprobar si son el mismo dato.
-  - Si fallaran ambas, YelpChi (reseñas filtradas por el sistema de Yelp; Rayana y Akoglu, 2015) sería la sustituta, sabiendo que su etiqueta es la decisión de un filtro y no una verdad confirmada.
+  - La web original de Ott ya no está disponible (error 404), así que la copia de Kaggle es hoy la vía de acceso. Su SHA-256 queda registrado en `manifest.json` y en este documento, de modo que cualquiera puede comprobar que trabaja sobre el mismo fichero. Si se recupera el zip original (por ejemplo, desde una copia archivada de la web), el script también lo acepta y calcula sus hashes.
+  - Si fallara también Kaggle, YelpChi (reseñas filtradas por el sistema de Yelp; Rayana y Akoglu, 2015) sería la sustituta, sabiendo que su etiqueta es la decisión de un filtro y no una verdad confirmada.
 
 ## 3. Uso, privacidad y datos personales
 
@@ -107,9 +107,9 @@ data/gold/reviews_gold.csv  + model_columns.json + outputs_sha256.json   →   e
   - `op_spam_v1.4.zip` (descarga original de Ott) o la carpeta `op_spam_v1.4/` ya descomprimida;
   - o `deceptive-opinion.csv` (versión de Kaggle);
   - y, opcionalmente, `fake_reviews_dataset.csv` (Salminen).
-- **Hashes.** `data/raw/manifest.json` registra la fecha, las versiones de Python, pandas y numpy, y la ruta, el número de filas y el SHA-256 de cada descarga:
+- **Hashes.** No he podido calcular el hash del zip original porque la web de Ott ya no lo sirve; la evidencia de esta entrega se apoya en el hash de la copia de Kaggle, que es la que he usado. `data/raw/manifest.json` registra la fecha, las versiones de Python, pandas y numpy, y la ruta, el número de filas y el SHA-256 de cada descarga:
   - para el CSV de Kaggle y para Salminen, el hash del fichero;
-  - para la **descarga original de Ott**, el hash del `.zip`, un hash de conjunto (`sha256_conjunto_txt`, calculado sobre la lista ordenada de rutas y hashes de los 1.600 `.txt`) y, en `data/raw/ott_files_sha256.txt`, el hash de cada reseña. Así se puede comprobar el dato aunque se descomprima en otro ordenador.
+  - si se dispone de la **descarga original de Ott**, el hash del `.zip`, un hash de conjunto (`sha256_conjunto_txt`, calculado sobre la lista ordenada de rutas y hashes de los 1.600 `.txt`) y, en `data/raw/ott_files_sha256.txt`, el hash de cada reseña. Así se puede comprobar el dato aunque se descomprima en otro ordenador.
 - En la descarga original, la etiqueta, la polaridad, el fold y el hotel salen de la ruta de cada fichero. Por ejemplo, `positive_polarity/deceptive_from_MTurk/fold1/d_hilton_1.txt` es una reseña positiva, engañosa, del fold 1 y del hotel Hilton.
 
 ### Silver
@@ -229,5 +229,5 @@ Media de algunas señales de la capa Gold por polaridad y clase:
 - **Dato que falta:** metadatos del revisor (historial, ráfagas temporales, compra verificada). En plataformas reales son señales muy fuertes, pero los corpus etiquetados no los incluyen.
 - **Alcance de la etiqueta:** las etiquetas dicen cómo se produjo el texto (por encargo, generado o publicado en una web), no si hubo fraude ni si la experiencia fue real. Por eso el resultado se presenta como semejanza con estos corpus.
 - **Sesgos:** las reseñas engañosas de Ott las escribieron trabajadores pagados en un encargo controlado, y las de Salminen las generó GPT-2; ninguna representa del todo a un manipulador real actual. Ambos corpus están en inglés y Ott se limita a 20 hoteles de Chicago, así que generalizar a otros sectores o al español exige validación adicional. La partición por hotel permite medir al menos la generalización a hoteles nuevos.
-- **Si cae una fuente:** Ott tiene dos vías de descarga y el script acepta ambas. Salminen es solo una ampliación, y el proyecto puede seguir sin ella. Como última alternativa, YelpChi, sabiendo que sus etiquetas son menos fiables.
+- **Si cae una fuente:** ya ha ocurrido con la web original de Ott; por eso trabajo con la copia de Kaggle, con su hash registrado, y el script acepta las dos versiones. Si Kaggle también desapareciera, conservaría el fichero con ese mismo hash para seguir trabajando. Salminen es solo una ampliación, y el proyecto puede seguir sin ella. Como última alternativa, YelpChi, sabiendo que sus etiquetas son menos fiables.
 
