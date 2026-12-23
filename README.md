@@ -2,6 +2,8 @@
 
 Modelo de NLP que mide cuánto se parece una reseña online a las reseñas etiquetadas como engañosas en corpus académicos, y explica qué señales lingüísticas pesan más en esa semejanza.
 
+**[Abrir el MVP](https://adrianaagonz.github.io/TFM-DETECTOR-RESENAS/mockup/)** · funciona en el navegador, sin instalar nada. Documento final: [`docs/entregas/05_mvp_final.md`](docs/entregas/05_mvp_final.md).
+
 ---
 
 ## El problema
@@ -54,6 +56,7 @@ El detalle de cada transformación y el diccionario de columnas está en la [ent
 | 2 · [Datos y preparación](docs/entregas/02_datos_y_preparacion.md) | Fuentes, privacidad y flujo Bronze → Silver → Gold | ✅ |
 | 3 · [Machine Learning](docs/entregas/03_machine_learning.md) | Baseline de señales frente a modelos de texto, validación por hotel, análisis de errores y salida para el producto | ✅ |
 | 4 · [Diseño del frontal y UX](docs/entregas/04_diseno_frontal_ux.md) | Cola de revisión, explicación por palabras, gestión de resultados inciertos y prototipo navegable con el modelo real | ✅ |
+| Final · [MVP funcional e integrado](docs/entregas/05_mvp_final.md) | Recorrido completo del proyecto y aplicación publicada que integra datos, modelo y frontal | ✅ |
 
 ## Estructura del repositorio
 
